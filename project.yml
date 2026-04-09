@@ -1,0 +1,56 @@
+name: EyeOfAction
+options:
+  bundleIdPrefix: com.eyeofaction
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  xcodeVersion: "15.4"
+  defaultConfig: Debug
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  EyeOfAction:
+    type: application
+    platform: iOS
+    sources:
+      - path: EyeOfAction
+        excludes:
+          - "Resources/**"
+        createIntermediateGroups: true
+    resources:
+      - path: EyeOfAction/Resources
+        optional: true
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        PRODUCT_BUNDLE_IDENTIFIER: "com.eyeofaction.app"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+      configs:
+        Debug:
+          DEBUG_INFORMATION_FORMAT: dwarf
+        Release:
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+    info:
+      path: EyeOfAction/Info.plist
+      properties:
+        CFBundleName: "Eye of Action"
+        CFBundleDisplayName: "Eye of Action"
+        NSCameraUsageDescription: "Eye of Action uses your front camera to track your head position, creating the feeling of viewing a live 3D model. No video is recorded or stored."
+        UILaunchScreen:
+          UIColorName: ""
+          UIImageName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
